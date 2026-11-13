@@ -1,0 +1,5 @@
+Especificação;ε(CEPEA);ε(Câmbio);α(PExp);Meia-vida (meses);k_ar_diff;rank;n
+E1 — NOMINAL (especificacao final da monografia);0,8343;-0,755;-0,1941;3,21;1;1;312
+E2 — TUDO EM DOLAR, bivariado (versao RESTRITA do modelo nominal);0,8654;;-0,1633;3,89;1;1;312
+E3 — TOTALMENTE REAL (IPCA, CPI americano, cambio real);0,7747;-0,7531;-0,2073;2,98;1;1;312
+E3b — REAL, excluindo o mes interpolado do CPI;0,7744;-0,7533;-0,2074;2,98;1;1;311

@@ -1,0 +1,49 @@
+Y (efeito);X (causa);Lag;F-stat;p-valor;Significativo (5%)
+Preço Médio USD/Ton;BGI_CEPEA_Nominal;1;16,5413;6,1e-05;Sim
+Preço Médio USD/Ton;BGI_CEPEA_Nominal;2;8,2449;0,000326;Sim
+Preço Médio USD/Ton;BGI_CEPEA_Nominal;3;5,9827;0,000568;Sim
+Preço Médio USD/Ton;BGI_CEPEA_Nominal;4;4,7188;0,001048;Sim
+Preço Médio USD/Ton;BGI_US_CME;1;7,4485;0,006715;Sim
+Preço Médio USD/Ton;BGI_US_CME;2;4,7573;0,009239;Sim
+Preço Médio USD/Ton;BGI_US_CME;3;3,1082;0,026767;Sim
+Preço Médio USD/Ton;BGI_US_CME;4;2,6192;0,035202;Sim
+Preço Médio USD/Ton;Dolar;1;20,9742;7e-06;Sim
+Preço Médio USD/Ton;Dolar;2;19,0636;0,0;Sim
+Preço Médio USD/Ton;Dolar;3;14,4506;0,0;Sim
+Preço Médio USD/Ton;Dolar;4;11,6709;0,0;Sim
+BGI_CEPEA_Nominal;Preço Médio USD/Ton;1;0,1043;0,746997;Não
+BGI_CEPEA_Nominal;Preço Médio USD/Ton;2;0,2856;0,75178;Não
+BGI_CEPEA_Nominal;Preço Médio USD/Ton;3;0,738;0,530041;Não
+BGI_CEPEA_Nominal;Preço Médio USD/Ton;4;0,385;0,819322;Não
+BGI_CEPEA_Nominal;BGI_US_CME;1;0,1504;0,698461;Não
+BGI_CEPEA_Nominal;BGI_US_CME;2;0,2277;0,796535;Não
+BGI_CEPEA_Nominal;BGI_US_CME;3;0,3934;0,757842;Não
+BGI_CEPEA_Nominal;BGI_US_CME;4;0,6231;0,646384;Não
+BGI_CEPEA_Nominal;Dolar;1;3,4062;0,065913;Não
+BGI_CEPEA_Nominal;Dolar;2;1,649;0,19395;Não
+BGI_CEPEA_Nominal;Dolar;3;2,8895;0,035746;Sim
+BGI_CEPEA_Nominal;Dolar;4;2,0765;0,083848;Não
+BGI_US_CME;Preço Médio USD/Ton;1;4,9097;0,027439;Sim
+BGI_US_CME;Preço Médio USD/Ton;2;3,3961;0,034778;Sim
+BGI_US_CME;Preço Médio USD/Ton;3;2,4561;0,063162;Não
+BGI_US_CME;Preço Médio USD/Ton;4;1,701;0,149699;Não
+BGI_US_CME;BGI_CEPEA_Nominal;1;0,3472;0,556137;Não
+BGI_US_CME;BGI_CEPEA_Nominal;2;0,2112;0,809712;Não
+BGI_US_CME;BGI_CEPEA_Nominal;3;1,5521;0,201118;Não
+BGI_US_CME;BGI_CEPEA_Nominal;4;1,1889;0,315707;Não
+BGI_US_CME;Dolar;1;0,0007;0,978911;Não
+BGI_US_CME;Dolar;2;0,1474;0,863036;Não
+BGI_US_CME;Dolar;3;0,3398;0,796546;Não
+BGI_US_CME;Dolar;4;0,3793;0,823341;Não
+Dolar;Preço Médio USD/Ton;1;0,5025;0,478937;Não
+Dolar;Preço Médio USD/Ton;2;1,2836;0,278535;Não
+Dolar;Preço Médio USD/Ton;3;1,0471;0,371977;Não
+Dolar;Preço Médio USD/Ton;4;2,7048;0,030625;Sim
+Dolar;BGI_CEPEA_Nominal;1;0,1579;0,691354;Não
+Dolar;BGI_CEPEA_Nominal;2;0,0699;0,932503;Não
+Dolar;BGI_CEPEA_Nominal;3;0,5245;0,665787;Não
+Dolar;BGI_CEPEA_Nominal;4;1,8225;0,124401;Não
+Dolar;BGI_US_CME;1;2,7673;0,097231;Não
+Dolar;BGI_US_CME;2;1,7808;0,170253;Não
+Dolar;BGI_US_CME;3;1,2204;0,302428;Não
+Dolar;BGI_US_CME;4;1,0242;0,394939;Não

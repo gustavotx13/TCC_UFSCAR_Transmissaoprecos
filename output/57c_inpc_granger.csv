@@ -1,0 +1,6 @@
+Direção;Defasagem;F;p-valor;Significativo (5%)
+PExp -> INPC Carnes;2;4,6021;0,0107;Sim
+INPC Carnes -> PExp;2;6,3984;0,0019;Sim
+CEPEA -> INPC Carnes;2;56,8635;0,0;Sim
+INPC Carnes -> CEPEA;2;1,2983;0,2745;Nao
+Cambio -> INPC Carnes;2;1,4897;0,2271;Nao

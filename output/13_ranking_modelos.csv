@@ -1,0 +1,11 @@
+Rank;Modelo;AIC;BIC;Log-Lik;Parâmetros;Vantagens;Desvantagens;Notas
+1;TAR;-1139,428;-1124,4817;573,714;4,0;Testa assimetria na transmissão de preços;"Univariado; threshold fixo em zero";ρ+=-0.1775, ρ-=-0.3192, F p=0.1042
+2;M-TAR;-1136,9381;-1121,9919;572,4691;4,0;Assimetria baseada na direção do desvio;"Univariado; depende do indicador";ρ+=-0.2449, ρ-=-0.2233, F p=0.6656
+3;ECM Engle-Granger;-1119,4982;-1100,7993;564,7491;5,0;"Simples; confirma cointegração por método independente";"2 estágios (viés em amostras finitas); univariado";ECT=-0.2413, EG-ADF p=0.0000
+4;VAR(2) em níveis;-25,7726;-25,3387;2271,2752;36,0;"Simples; não requer teste de cointegração";"Ignora relação de longo prazo; regressão espúria potencial com I(1)";Benchmark inferior
+5;SVAR(1) Cholesky;-25,6811;-25,2461;2249,9191;36,0;"Identificação estrutural via teoria; IRF/FEVD interpretáveis";"Sensível à ordenação; não captura longo prazo";CME→Câmbio→CEPEA→PExp
+6;VAR(5) níveis s/ CME;-19,6435;-19,0608;1756,4339;48,0;"Parcimônia máxima; benchmark";"Ignora cointegração; sem CME";Benchmark inferior
+7;VECM(2, r=1) c/ INPC Carnes;-16,9702;-16,487;2661,9023;40,0;"Inclui preço ao consumidor; transmissão até ponta final";Mais variáveis → menos parcimônia;Análise secundária — conexão economia brasileira
+8;VECM(1, r=1);-14,4572;-14,1679;2264,8592;24,0;"Cointegração Johansen; separa curto/longo prazo; identifica α e β";"Assume linearidade; sensível ao rank";β_CEPEA=-0.8028, α_PExp=-0.2015
+9;VECM(4, r=1) s/ CME;-11,1456;-10,6358;1752,8535;42,0;"Parcimônia; exclui variável irrelevante (CME <5% FEVD)";Menos variáveis pode perder informação marginal;β_CEPEA=-0.8419, α_PExp=-0.1689
+10;VECM(1, r=1) s/ CME (BIC);-11,1369;-10,9561;1741,2177;15,0;"Máxima parcimônia; consistente com modelo original (2 lags)";Pode perder dinâmica de curto prazo;β_CEPEA=-0.8343, α_PExp=-0.1941

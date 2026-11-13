@@ -1,0 +1,11 @@
+Teste;Resultado;Decisão
+Raiz Unitária (ADF+PP+KPSS);Ver tabela 2.1;Determina ordem de integração para cada variável
+Johansen (k=1);r=1 (traço + max-eigen);VECM com rank=1
+VECM(1, r=1);β_CEPEA=-0.8028, α_PExp=-0.2015;Modelo principal
+Granger (lag=1);Ver tabela 3.3;Identifica direção da causalidade temporal
+TAR;F=2.6563, p=0.1042;Simétrico
+M-TAR;F=0.1871, p=0.6656;Simétrico
+ECM Engle-Granger;ADF resíd. p=0.0000;Cointegração confirmada
+Chow (2008/2012/2020);Ver seção 5.1;Avalia quebra estrutural em datas de crise
+CUSUM;Ultrapassa bandas;Instabilidade paramétrica
+VECM Consumidor;IRF + FEVD dedicados;Quantifica impacto da exportação no consumidor

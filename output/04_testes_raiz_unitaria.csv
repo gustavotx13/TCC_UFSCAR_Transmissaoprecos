@@ -1,0 +1,49 @@
+Variável;Estatística;p-valor;Lags;CV 1%;CV 5%;CV 10%;Estacionária (5%);Teste;Forma
+ln(Preço Médio Exp. (USD/Ton));-1,1227;0,705923;2;-3,4517;-2,8709;-2,5718;Não;ADF;Nível
+Δln(Preço Médio Exp. (USD/Ton));-11,9789;0,0;1;-3,4517;-2,8709;-2,5718;Sim;ADF;1ª Diferença
+ln(Preço Médio Exp. (USD/Ton));-1,0317;0,741534;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(Preço Médio Exp. (USD/Ton));-12,9781;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(Preço Médio Exp. (USD/Ton));2,0369;0,01;11;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(Preço Médio Exp. (USD/Ton));0,0592;0,1;1;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(Boi Gordo CEPEA (R$/@));-0,6466;0,860104;1;-3,4516;-2,8709;-2,5718;Não;ADF;Nível
+Δln(Boi Gordo CEPEA (R$/@));-14,1714;0,0;0;-3,4516;-2,8709;-2,5718;Sim;ADF;1ª Diferença
+ln(Boi Gordo CEPEA (R$/@));-0,4995;0,892114;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(Boi Gordo CEPEA (R$/@));-14,0912;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(Boi Gordo CEPEA (R$/@));2,6062;0,01;11;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(Boi Gordo CEPEA (R$/@));0,0341;0,1;4;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(Feeder Cattle CME (¢/Lb));-0,2114;0,937154;16;-3,4527;-2,8714;-2,572;Não;ADF;Nível
+Δln(Feeder Cattle CME (¢/Lb));-3,7118;0,00395;15;-3,4527;-2,8714;-2,572;Sim;ADF;1ª Diferença
+ln(Feeder Cattle CME (¢/Lb));-0,1067;0,948771;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(Feeder Cattle CME (¢/Lb));-16,1424;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(Feeder Cattle CME (¢/Lb));2,0561;0,01;11;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(Feeder Cattle CME (¢/Lb));0,14;0,1;1;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(Câmbio (R$/USD));-0,9935;0,75561;1;-3,4516;-2,8709;-2,5718;Não;ADF;Nível
+Δln(Câmbio (R$/USD));-12,2139;0,0;0;-3,4516;-2,8709;-2,5718;Sim;ADF;1ª Diferença
+ln(Câmbio (R$/USD));-0,8189;0,813513;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(Câmbio (R$/USD));-11,871;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(Câmbio (R$/USD));1,8047;0,01;11;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(Câmbio (R$/USD));0,1003;0,1;5;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(INPC Carnes (Índice));-0,6549;0,858095;2;-3,4517;-2,8709;-2,5718;Não;ADF;Nível
+Δln(INPC Carnes (Índice));-10,2605;0,0;1;-3,4517;-2,8709;-2,5718;Sim;ADF;1ª Diferença
+ln(INPC Carnes (Índice));-0,5173;0,888604;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(INPC Carnes (Índice));-9,8635;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(INPC Carnes (Índice));2,672;0,01;11;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(INPC Carnes (Índice));0,0368;0,1;5;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(IPCA Índice Acumulado);-1,7091;0,426453;1;-3,4516;-2,8709;-2,5718;Não;ADF;Nível
+Δln(IPCA Índice Acumulado);-8,7293;0,0;0;-3,4516;-2,8709;-2,5718;Sim;ADF;1ª Diferença
+ln(IPCA Índice Acumulado);-1,6123;0,476765;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(IPCA Índice Acumulado);-8,9736;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(IPCA Índice Acumulado);2,6812;0,01;11;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(IPCA Índice Acumulado);0,2705;0,1;8;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(Exportações FOB (Mi USD));-2,0247;0,275831;12;-3,4524;-2,8713;-2,5719;Não;ADF;Nível
+Δln(Exportações FOB (Mi USD));-7,0899;0,0;11;-3,4524;-2,8713;-2,5719;Sim;ADF;1ª Diferença
+ln(Exportações FOB (Mi USD));-2,1975;0,207154;16;-3,4516;-2,8709;-2,5717;Não;PP;Nível
+Δln(Exportações FOB (Mi USD));-27,2572;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(Exportações FOB (Mi USD));2,506;0,01;10;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(Exportações FOB (Mi USD));0,2116;0,1;11;0,739;0,463;0,347;Sim;KPSS;1ª Diferença
+ln(Volume Export. (Mil Ton));-2,6786;0,077813;12;-3,4524;-2,8713;-2,5719;Não;ADF;Nível
+Δln(Volume Export. (Mil Ton));-6,7242;0,0;11;-3,4524;-2,8713;-2,5719;Sim;ADF;1ª Diferença
+ln(Volume Export. (Mil Ton));-3,1215;0,025005;16;-3,4516;-2,8709;-2,5717;Sim;PP;Nível
+Δln(Volume Export. (Mil Ton));-27,7169;0,0;16;-3,4516;-2,8709;-2,5718;Sim;PP;1ª Diferença
+ln(Volume Export. (Mil Ton));2,0801;0,01;10;0,739;0,463;0,347;Não;KPSS;Nível
+Δln(Volume Export. (Mil Ton));0,2746;0,1;11;0,739;0,463;0,347;Sim;KPSS;1ª Diferença

@@ -1,0 +1,8 @@
+Verificação;Valor;Limiar;Resultado
+|Δ ε(CEPEA)| E3 vs E1;0.0596;0.1;Passa
+|Δ ε(Câmbio)| E3 vs E1;0.0019;0.1;Passa
+Sinais preservados;Sim;Sim;Passa
+Rank de cointegração em E3;1;>= 1;Passa
+|Δ ε(CEPEA)| E3b vs E3 (mês interpolado);0.0002;informativo;-
+|Δ ε(Câmbio)| E3b vs E3 (mês interpolado);0.0002;informativo;-
+VEREDITO;Robusto;-;-

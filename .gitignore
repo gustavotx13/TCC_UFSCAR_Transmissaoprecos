@@ -1,0 +1,10 @@
+# gerados pela execução do script
+output/*.png
+
+# ambiente e temporários
+__pycache__/
+*.pyc
+*.log
+.venv/
+.ruff_cache/
+~$*

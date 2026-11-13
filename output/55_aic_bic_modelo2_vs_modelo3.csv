@@ -1,0 +1,3 @@
+Modelo;Nº parâmetros;ε(CEPEA);ε(Câmbio);α(PExp);Meia-vida (meses);AIC;BIC;Log-Lik
+Modelo 2 (sem dummies);15;0,8343;-0,755;-0,1941;3,21;-11,1369;-10,9561;1741,22
+Modelo 3 (com dummies);30;0,7013;-0,7995;-0,2737;2,17;-11,1209;-10,7593;1753,74
