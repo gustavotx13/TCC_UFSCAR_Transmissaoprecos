@@ -5985,6 +5985,16 @@ print("  OK output/78_robustez_caso3.csv")
 
 
 # ── 20.3 Figuras 2 a 6 ──
+from matplotlib.ticker import ScalarFormatter as _SF20
+
+
+class _FmtVirgula(_SF20):
+    """Rotulos dos eixos com virgula decimal, como no texto da monografia."""
+
+    def __call__(self, x, pos=None):
+        return super().__call__(x, pos).replace(".", ",")
+
+
 def _fig2():
     # -*- coding: utf-8 -*-
     """Figura 2 da monografia: estrutura do Modelo 2 (revista apos a banca, dez./2026).
@@ -6143,6 +6153,8 @@ def _fig34():
         ax.grid(True, alpha=0.3)
         ax.set_xlim(0, H)
     axes[0].set_ylabel("Resposta de ln(preço de exportação)", fontsize=11)
+    for ax in axes:
+        ax.yaxis.set_major_formatter(_FmtVirgula())
     plt.tight_layout()
     f3 = os.path.join(OUT, "66_figura3_irf_pexp.png")
     plt.savefig(f3, bbox_inches="tight", dpi=200, facecolor="white")
@@ -6267,6 +6279,7 @@ def _fig56():
         )
     ax.plot(y.index, y.values, color="#1F4E79", lw=1.3, label="ln(preço de exportação)")
     ax.set_ylabel("ln(preço de exportação)")
+    ax.yaxis.set_major_formatter(_FmtVirgula())
     ax.set_ylim(y.min() - 0.08, y.max() + 0.25)
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=10, frameon=False)
@@ -6313,6 +6326,8 @@ def _fig56():
     ax.set_aspect("equal")
     ax.set_xlabel("Parte real")
     ax.set_ylabel("Parte imaginária")
+    ax.xaxis.set_major_formatter(_FmtVirgula())
+    ax.yaxis.set_major_formatter(_FmtVirgula())
     ax.grid(True, alpha=0.3)
     ax.legend(loc="lower right", fontsize=10)
     plt.tight_layout()
@@ -6521,6 +6536,7 @@ def _fig1():
         ax.xaxis.set_major_locator(mdates.YearLocator(5))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
         ax.tick_params(labelsize=14)
+        ax.yaxis.set_major_formatter(_FmtVirgula())
         for crise in (pd.Timestamp("2008-09-01"), pd.Timestamp("2020-03-01")):
             ax.axvline(crise, color="#B03A2E", ls="--", lw=1.0, alpha=0.7)
     plt.tight_layout()
