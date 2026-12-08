@@ -1,0 +1,4 @@
+H0;Traço;VC 5% assintótico;VC 5% bootstrap;p bootstrap;Decisão (5%)
+r = 0;105,14;34,91;53,55;0,001;Rejeita
+r ≤ 1;29,98;19,96;30,96;0,061;Não rejeita
+r ≤ 2;13,53;9,24;15,0;0,072;Não rejeita

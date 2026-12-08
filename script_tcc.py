@@ -9,7 +9,8 @@ Orientadora: Prof.ª Dr.ª Angel dos Santos Fachinelli Ferrarini.
 
 Script único de replicação. Lê basedados_tcc.xlsx (planilha "Base", 312 meses de jan/2000 a
 dez/2025) e grava em output/ todas as tabelas (CSV) e figuras (PNG) da monografia.
-Modelo principal: VECM(2, r = 1) com constante restrita ao espaço de cointegração, variáveis em
+Modelo principal: VECM (1, r = 1), isto é, uma defasagem em diferenças (k_ar_diff = 1, equivalente
+a um VAR(2) em nível), com constante restrita ao espaço de cointegração, variáveis em
 logaritmo: preço médio de exportação (USD/t), Indicador do Boi Gordo CEPEA/B3 (R$/@) e taxa de
 câmbio nominal (R$/USD). Execução: python script_tcc.py (cerca de 10 minutos; determinístico,
 semente fixa nas simulações). O mapa das partes para as tabelas e figuras do texto está no
@@ -17,7 +18,14 @@ README.md.
 
 Observação de método: VAR.select_order() do statsmodels devolve o número de defasagens em
 NÍVEL (p); o VECM é estimado com k_ar_diff = p - 1. As notas "CORREÇÃO" ao longo do código
-documentam onde essa convenção foi ajustada durante a revisão.
+documentam onde essa convenção foi ajustada durante a revisão. Na monografia adota-se a notação
+VECM (k_ar_diff, r); os rótulos "VECM(2, r=1)" que aparecem nas mensagens de console das
+Partes I a XIX seguem a convenção antiga (ordem do VAR em nível) e designam o mesmo modelo.
+
+Ajustes pedidos pela banca (dez./2026): Parte XXI (constante do Modelo 2, Johansen do Modelo 3
+com valores críticos por bootstrap, Figura 1) e Parte XX (Figura 2 sem o INPC; títulos internos
+das figuras retirados). A análise com o INPC (Parte VI e arquivos 57a-c) foi mantida no código
+para registro, mas não é reportada na versão final da monografia.
 """
 
 import sys, io, os, warnings
@@ -5913,6 +5921,9 @@ print("  PARTE XIX CONCLUÍDA — arquivos 73 a 76 gravados em output/")
 #     20.1  Poder ajustado ao tamanho e p-valor bootstrap do LR conjunto
 #     20.2  Robustez a constante irrestrita (caso 3)
 #     20.3  Figuras 2 a 6 da monografia, antes geradas fora do script
+#           (revistas apos a banca, dez./2026: Figura 2 sem o INPC, sem titulos internos).
+#           Correspondencia com a versao final da monografia: 62 = Figura 2, 66 = Figura 3,
+#           68 = Figura 4, 69 = Figura 5; a FEVD (67) e reportada como Tabela 13.
 # #############################################################################
 
 sep("20", "PODER AJUSTADO, CASO 3 E FIGURAS FINAIS")
@@ -5976,23 +5987,18 @@ print("  OK output/78_robustez_caso3.csv")
 # ── 20.3 Figuras 2 a 6 ──
 def _fig2():
     # -*- coding: utf-8 -*-
-    """Figura 2 — estrutura do modelo final, painel unico e legivel (comentario 16).
+    """Figura 2 da monografia: estrutura do Modelo 2 (revista apos a banca, dez./2026).
 
-    Substitui a versao de tres paineis, que (a) tinha legendas ilegiveis, (b) plotava
-    beta BRUTO, com sinais invertidos em relacao as elasticidades reportadas no texto,
-    e (c) duplicava as Tabelas 5 e 7.
-
-    Todos os numeros vem de output/ e usam a defasagem 2 do Granger, a mesma citada
-    no texto da secao 6.2:
+    A versao anterior trazia uma caixa do INPC (item carnes) com duas setas de Granger. A
+    analise do INPC deixou de ser reportada na monografia e a caixa foi retirada; o titulo
+    interno saiu porque a legenda ja consta do texto. Numeros inalterados, todos de output/:
       eps(CEPEA) = +0,8343 | eps(Cambio) = -0,7550 | alpha(PExp) = -0,1941   output/28
       meia-vida = 3,21 meses                                                 output/28
       CEPEA -> PExp   F = 8,2449  (lag 2)                                    output/56
       Cambio -> PExp  F = 19,0636 (lag 2)                                    output/56
-      CEPEA -> INPC   F = 56,8635 (lag 2)                                    output/57c
-      PExp -> INPC    F = 4,6021  (lag 2)                                    output/57c
-      alpha(INPC) p = 0,182, nao significativo                               output/57b
+      exogeneidade fraca: p = 0,056 (CEPEA) e 0,136 (cambio)                 output/49
     """
-    import os, sys
+    import os
     import matplotlib
 
     matplotlib.use("Agg")
@@ -6002,14 +6008,14 @@ def _fig2():
     OUT = OUTPUT_DIR
     plt.rcParams.update({"font.family": "serif", "font.size": 13})
 
-    fig, ax = plt.subplots(figsize=(11.5, 8.2))
+    fig, ax = plt.subplots(figsize=(11.5, 7.4))
     ax.set_xlim(0, 10)
-    ax.set_ylim(-1.3, 10)
+    ax.set_ylim(1.4, 10)
     ax.axis("off")
 
-    AZUL, LARANJA, VERDE, VERM = "#1F4E79", "#C55A11", "#2E7D32", "#B03A2E"
+    AZUL, LARANJA, VERM = "#1F4E79", "#C55A11", "#B03A2E"
 
-    def caixa(x, y, w, h, txt, borda, fundo, fs=13):
+    def caixa(x, y, w, h, txt, borda, fundo, fs=14):
         ax.add_patch(
             FancyBboxPatch(
                 (x - w / 2, y - h / 2),
@@ -6024,19 +6030,10 @@ def _fig2():
         )
         ax.text(x, y, txt, ha="center", va="center", fontsize=fs, zorder=4, linespacing=1.5)
 
-    def seta(p0, p1, cor, lw, rad=0.0):
+    def seta(p0, p1, cor, lw):
         ax.add_patch(
             FancyArrowPatch(
-                p0,
-                p1,
-                arrowstyle="-|>",
-                mutation_scale=22,
-                linewidth=lw,
-                color=cor,
-                zorder=2,
-                connectionstyle="arc3,rad=%.2f" % rad,
-                shrinkA=4,
-                shrinkB=6,
+                p0, p1, arrowstyle="-|>", mutation_scale=22, linewidth=lw, color=cor, zorder=2, shrinkA=4, shrinkB=6
             )
         )
 
@@ -6046,80 +6043,35 @@ def _fig2():
     caixa(
         5.0,
         5.0,
-        5.4,
-        1.7,
+        5.6,
+        1.8,
         "Preço médio de exportação (USD/t)\n$\\alpha$ = −0,1941  (19,4% ao mês)\nmeia-vida: 3,2 meses",
         LARANJA,
         "#FBE5D0",
     )
-    caixa(2.2, 1.6, 4.0, 1.3, "INPC – item carnes\n(consumidor doméstico)", VERDE, "#DFF0DF")
 
     # ---- setas ----
-    seta((2.9, 7.6), (4.1, 5.9), VERM, 3.2)
+    seta((2.9, 7.6), (4.1, 5.95), VERM, 3.2)
+    ax.text(2.75, 6.75, "Granger\nF = 8,24***", color=VERM, fontsize=12.5, ha="right", va="center",
+            fontweight="bold", linespacing=1.4)
+    seta((7.1, 7.6), (5.9, 5.95), AZUL, 3.6)
+    ax.text(7.25, 6.75, "Granger\nF = 19,06***", color=AZUL, fontsize=12.5, ha="left", va="center",
+            fontweight="bold", linespacing=1.4)
+
+    # ---- nota ----
     ax.text(
+        5.0,
         2.55,
-        6.75,
-        "Granger\nF = 8,24***",
-        color=VERM,
-        fontsize=11.5,
-        ha="right",
-        va="center",
-        fontweight="bold",
-        linespacing=1.4,
-    )
-
-    seta((7.1, 7.6), (5.9, 5.9), AZUL, 3.6)
-    ax.text(
-        7.45,
-        6.75,
-        "Granger\nF = 19,06***",
-        color=AZUL,
-        fontsize=11.5,
-        ha="left",
-        va="center",
-        fontweight="bold",
-        linespacing=1.4,
-    )
-
-    seta((1.9, 7.6), (1.9, 2.3), VERDE, 4.4, rad=0.22)
-    ax.text(
-        0.75,
-        5.0,
-        "Granger\nF = 56,86***",
-        color=VERDE,
-        fontsize=11.5,
+        "Elasticidades de longo prazo (ε), coeficiente de ajustamento (α) e estatísticas F de Granger (2 defasagens).\n"
+        "Amostra completa: exogeneidade fraca não rejeitada para CEPEA (p = 0,056) e câmbio (p = 0,136);\n"
+        "a partir de 2003 o CEPEA também se ajusta (Tabela 10). *** p < 0,01.",
         ha="center",
         va="center",
-        fontweight="bold",
-        linespacing=1.4,
-    )
-
-    seta((4.3, 4.1), (2.9, 2.3), LARANJA, 2.0)
-    ax.text(4.25, 3.0, "F = 4,60**", color=LARANJA, fontsize=11.5, ha="left", va="center", fontweight="bold")
-
-    # ---- notas ----
-    ax.text(
-        5.0,
-        -0.72,
-        "Amostra completa: exogeneidade fraca não rejeitada para CEPEA (p = 0,056) e câmbio\n"
-        "(p = 0,136); a partir de 2003 o CEPEA também se ajusta (Tabela 10). CME (Feeder Cattle)\n"
-        "excluída por irrelevância estatística (LR de exclusão: p = 0,274).",
-        ha="center",
-        va="center",
-        fontsize=10.5,
+        fontsize=11,
         style="italic",
         color="#444444",
         linespacing=1.7,
         bbox=dict(boxstyle="round,pad=0.5", facecolor="#F7F7F7", edgecolor="#CCCCCC"),
-    )
-
-    ax.set_title(
-        "Estrutura do Modelo 2 – VECM(2, r = 1)\n"
-        "elasticidades de longo prazo e precedência temporal (defasagem 2)",
-        fontsize=15,
-        fontweight="bold",
-        pad=16,
-        linespacing=1.5,
     )
 
     plt.tight_layout()
@@ -6186,19 +6138,11 @@ def _fig34():
         if bandas:
             ax.fill_between(x, lo[:, j], hi[:, j], color=CORES[j], alpha=0.15, lw=0)
         ax.axhline(0, color="black", lw=0.8)
-        ax.set_title("Choque em %s" % NOMES[j], fontsize=12.5, fontweight="bold")
+        ax.set_title("Choque no %s" % ["câmbio", "CEPEA", "preço de exportação"][j], fontsize=12.5, fontweight="bold")
         ax.set_xlabel("Meses após o choque", fontsize=11)
         ax.grid(True, alpha=0.3)
         ax.set_xlim(0, H)
     axes[0].set_ylabel("Resposta de ln(preço de exportação)", fontsize=11)
-    fig.suptitle(
-        "Resposta do preço de exportação a choques ortogonalizados – VECM(2, r = 1)\n"
-        "Ordenação de Cholesky: câmbio, CEPEA, preço de exportação. Faixa: intervalo de 95%",
-        fontsize=12.5,
-        fontweight="bold",
-        y=1.04,
-        linespacing=1.5,
-    )
     plt.tight_layout()
     f3 = os.path.join(OUT, "66_figura3_irf_pexp.png")
     plt.savefig(f3, bbox_inches="tight", dpi=200, facecolor="white")
@@ -6264,7 +6208,7 @@ def _fig34():
     )
     ax.set_title(
         "Decomposição da variância do erro de previsão do preço de exportação\n"
-        "VECM(2, r = 1). Ordenação de Cholesky: câmbio, CEPEA, preço de exportação",
+        "VECM (1, r = 1). Ordenação de Cholesky: câmbio, CEPEA, preço de exportação",
         fontsize=12.5,
         fontweight="bold",
         linespacing=1.5,
@@ -6371,7 +6315,6 @@ def _fig56():
     ax.set_ylabel("Parte imaginária")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="lower right", fontsize=10)
-    ax.set_title("Autovalores da matriz companheira – VECM(2, r = 1)", fontweight="bold")
     plt.tight_layout()
     plt.savefig(
         os.path.join(OUT, "69_figura6_autovalores.png"), bbox_inches="tight", dpi=200, facecolor="white"
@@ -6386,4 +6329,207 @@ for _fn in (_fig2, _fig34, _fig56):
     with _mpl20.rc_context():  # isola das configuracoes globais de grafico definidas acima
         _mpl20.rcdefaults()
         _fn()
-print("  PARTE XX CONCLUÍDA — arquivos 77, 78 e Figuras 2 a 6 gravados em output/")
+print("  PARTE XX CONCLUÍDA — arquivos 77, 78 e Figuras 2 a 6 (62, 66-69) gravados em output/")
+
+
+# #############################################################################
+#   PARTE XXI — AJUSTES PEDIDOS PELA BANCA (dez./2026)
+#   Aditiva: nao altera nenhum numero ja publicado; apenas acrescenta o que a banca pediu.
+#     21.1  Equacao de longo prazo do Modelo 2 com a constante do vetor de cointegracao
+#     21.2  Teste de Johansen do Modelo 3 (dummies de quebra) com valores criticos usuais
+#     21.3  Valores criticos e p-valores por bootstrap para o Modelo 3 (Tabela 15)
+#     21.4  Figura 1 da monografia (somente as series usadas na modelagem)
+#   Notacao: o modelo principal e o VECM (1, r = 1), isto e, uma defasagem em diferencas
+#   (k_ar_diff = 1), equivalente a um VAR(2) em nivel. Os rotulos "VECM(2, r=1)" que aparecem
+#   nas mensagens de console das partes anteriores seguem a convencao antiga (ordem do VAR em
+#   nivel) e designam exatamente o mesmo modelo.
+# #############################################################################
+
+sep("21", "AJUSTES DA BANCA: CONSTANTE DO MODELO 2, JOHANSEN E BOOTSTRAP DO MODELO 3, FIGURA 1")
+from scipy import linalg as _linalg21
+
+_df21 = pd.read_excel(EXCEL_PATH, sheet_name="Base")
+_df21["Data"] = pd.to_datetime(_df21["Data"])
+_df21 = _df21.set_index("Data")
+_L21 = np.log(_df21[["Preço Médio USD/Ton", "BGI_CEPEA_Nominal", "Dolar"]]).dropna()
+assert len(_L21) == 312
+_DATAS21 = ["2003-08-01", "2006-03-01", "2008-12-01", "2011-07-01", "2019-07-01"]  # Bai-Perron, BIC (output/58)
+_D21 = np.column_stack([(_L21.index >= pd.Timestamp(d)).astype(float) for d in _DATAS21])
+
+# ── 21.1 constante do vetor de cointegracao do Modelo 2 ──
+# ECT = lnPExp + b1 lnCEPEA + b2 lnCambio + c  =>  lnPExp = -c - b1 lnCEPEA - b2 lnCambio
+_f21 = VECM(_L21, k_ar_diff=1, coint_rank=1, deterministic="ci").fit()
+_b21 = _f21.beta[:, 0] / _f21.beta[0, 0]
+_c21 = float(np.ravel(_f21.det_coef_coint)[0]) / _f21.beta[0, 0]
+_a21 = _f21.alpha[:, 0] * _f21.beta[0, 0]
+_hl21 = np.log(0.5) / np.log(1 + _a21[0])
+assert abs(-_b21[1] - 0.8343) < 5e-4 and abs(-_b21[2] + 0.7550) < 5e-4 and abs(_a21[0] + 0.1941) < 5e-4
+print(
+    "  Modelo 2: ln(PExp) = %.4f %+.4f ln(CEPEA) %+.4f ln(Câmbio) | ECT = ln(PExp) %+.4f ln(CEPEA) %+.4f ln(Câmbio) %+.4f"
+    % (-_c21, -_b21[1], -_b21[2], _b21[1], _b21[2], _c21)
+)
+print("  alfa = (%.4f; %.4f; %.4f) | meia-vida = %.2f meses" % (_a21[0], _a21[1], _a21[2], _hl21))
+pd.DataFrame(
+    [
+        {
+            "Constante da equação": round(-_c21, 4),
+            "Constante do ECT": round(_c21, 4),
+            "ε(CEPEA)": round(-_b21[1], 4),
+            "ε(Câmbio)": round(-_b21[2], 4),
+            "α(PExp)": round(_a21[0], 4),
+            "α(CEPEA)": round(_a21[1], 4),
+            "α(Câmbio)": round(_a21[2], 4),
+            "Meia-vida (meses)": round(_hl21, 2),
+        }
+    ]
+).to_csv(os.path.join(OUTPUT_DIR, "81_equacao_longo_prazo_modelo2.csv"), sep=";", decimal=",", index=False)
+print("  OK output/81_equacao_longo_prazo_modelo2.csv")
+
+
+# ── 21.2 Johansen (caso 2, constante restrita) a partir das matrizes de momento ──
+def _rs21(A, B):
+    return A - B @ np.linalg.lstsq(B, A, rcond=None)[0]
+
+
+def _momentos21(Y, X=None, K=1):
+    """Regressoes auxiliares de Johansen (1988). X: regressores exogenos de curto prazo."""
+    dY = np.diff(Y, axis=0)
+    T0 = dY.shape[0]
+    Z0 = dY[K:]
+    T = Z0.shape[0]
+    Z1 = np.column_stack([Y[K:-1], np.ones(T)])
+    Z2 = [dY[K - 1 - i : T0 - 1 - i] for i in range(K)]
+    if X is not None:
+        Z2.append(X[K + 1 :])
+    Z2 = np.column_stack(Z2)
+    R0, R1 = _rs21(Z0, Z2), _rs21(Z1, Z2)
+    S00, S01, S11 = R0.T @ R0 / T, R0.T @ R1 / T, R1.T @ R1 / T
+    lam, V = _linalg21.eig(S01.T @ np.linalg.solve(S00, S01), S11)
+    o = np.argsort(np.real(lam))[::-1]
+    return np.real(lam)[o], np.real(V)[:, o], T, Z0, Z1, Z2, S01, S11
+
+
+def _traco21(Y, X=None, n=3):
+    lam, _, T = _momentos21(Y, X)[:3]
+    return np.array([-T * np.log(1 - lam[r:n]).sum() for r in range(n)]), lam, T
+
+
+_VC_TR21, _VC_MX21 = [34.91, 19.96, 9.24], [22.00, 15.67, 9.24]  # Osterwald-Lenum (1992), caso 2
+_tr2, _lam2, _T2 = _traco21(_L21.values)
+assert abs(_tr2[0] - 69.82) < 0.01  # reproduz a Tabela 5 (output/73)
+_tr3, _lam3, _T3 = _traco21(_L21.values, _D21)
+_mx3 = -_T3 * np.log(1 - _lam3[:3])
+_rows79 = []
+for _r, _h in enumerate(["r = 0", "r ≤ 1", "r ≤ 2"]):
+    _rows79.append(
+        {
+            "H0": _h,
+            "Traço (Modelo 2)": round(_tr2[_r], 2),
+            "Traço (Modelo 3)": round(_tr3[_r], 2),
+            "VC 5% traço": _VC_TR21[_r],
+            "Máx. autovalor (Modelo 3)": round(_mx3[_r], 2),
+            "VC 5% máx.": _VC_MX21[_r],
+            "Rejeita (traço, M3)": "Sim" if _tr3[_r] > _VC_TR21[_r] else "Não",
+            "Rejeita (máx., M3)": "Sim" if _mx3[_r] > _VC_MX21[_r] else "Não",
+        }
+    )
+print(pd.DataFrame(_rows79).to_string(index=False))
+pd.DataFrame(_rows79).to_csv(
+    os.path.join(OUTPUT_DIR, "79_johansen_modelo3_dummies.csv"), sep=";", decimal=",", index=False
+)
+print("  OK output/79_johansen_modelo3_dummies.csv")
+
+# ── 21.3 bootstrap do traco para o Modelo 3 ──
+# Com dummies de quebra a distribuicao assintotica do teste muda (Johansen, Mosconi e
+# Nielsen, 2000). Para cada H0 (r0 = 0, 1, 2): estima-se o modelo restrito, reamostram-se os
+# residuos centrados (i.i.d., com reposicao), regeneram-se as series a partir das condicoes
+# iniciais observadas, mantendo as dummies, e recalcula-se o traco. B = 999, semente fixa.
+_K21, _n21 = 1, 3
+
+
+def _nula21(Y, X, r):
+    lam, V, T, Z0, Z1, Z2, S01, S11 = _momentos21(Y, X)
+    if r > 0:
+        b = V[:, :r]
+        a = S01 @ b @ np.linalg.inv(b.T @ S11 @ b)
+        Pi = a @ b.T
+    else:
+        Pi = np.zeros((_n21, _n21 + 1))
+    G = np.linalg.lstsq(Z2, Z0 - Z1 @ Pi.T, rcond=None)[0]  # curto prazo + dummies
+    E = Z0 - Z1 @ Pi.T - Z2 @ G
+    return Pi, G, E - E.mean(0)
+
+
+def _simula21(Y, X, Pi, G, E, rng):
+    T = E.shape[0]
+    Ys = np.zeros_like(Y)
+    Ys[: _K21 + 1] = Y[: _K21 + 1]
+    e = E[rng.integers(0, T, T)]
+    for t in range(_K21 + 1, len(Y)):
+        z1 = np.append(Ys[t - 1], 1.0)
+        z2 = np.concatenate([Ys[t - 1] - Ys[t - 2], X[t]])
+        Ys[t] = Ys[t - 1] + Pi @ z1 + z2 @ G + e[t - _K21 - 1]
+    return Ys
+
+
+_B21, _rng21 = 999, np.random.default_rng(20261208)
+_rows80 = []
+for _r0 in range(_n21):
+    _Pi, _G, _E = _nula21(_L21.values, _D21, _r0)
+    _st = np.array(
+        [_traco21(_simula21(_L21.values, _D21, _Pi, _G, _E, _rng21), _D21)[0][_r0] for _ in range(_B21)]
+    )
+    _cv = float(np.quantile(_st, 0.95))
+    _p = float((1 + (_st >= _tr3[_r0]).sum()) / (_B21 + 1))
+    _rows80.append(
+        {
+            "H0": ["r = 0", "r ≤ 1", "r ≤ 2"][_r0],
+            "Traço": round(float(_tr3[_r0]), 2),
+            "VC 5% assintótico": _VC_TR21[_r0],
+            "VC 5% bootstrap": round(_cv, 2),
+            "p bootstrap": round(_p, 3),
+            "Decisão (5%)": "Rejeita" if _p < 0.05 else "Não rejeita",
+        }
+    )
+    print("  ", _rows80[-1])
+pd.DataFrame(_rows80).to_csv(
+    os.path.join(OUTPUT_DIR, "80_johansen_modelo3_bootstrap.csv"), sep=";", decimal=",", index=False
+)
+print("  OK output/80_johansen_modelo3_bootstrap.csv  (B = %d, semente 20261208)" % _B21)
+
+
+# ── 21.4 Figura 1: so as series usadas na modelagem ──
+def _fig1():
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
+
+    plt.rcParams.update({"font.family": "serif", "font.size": 15})
+    series = [
+        ("Preço Médio USD/Ton", "Preço médio de exportação (US\\$/t)"),
+        ("BGI_CEPEA_Nominal", "Indicador do Boi Gordo CEPEA/B3 (R\\$/@)"),
+        ("BGI_US_CME", "Feeder Cattle – CME (¢/lb)"),
+        ("Dolar", "Taxa de câmbio (R\\$/US\\$)"),
+    ]
+    fig, axes = plt.subplots(2, 2, figsize=(15, 9.5), sharex=True)
+    for ax, (col, tit) in zip(axes.flatten(), series):
+        ax.plot(_df21.index, _df21[col], color="#1F4E79", lw=1.4)
+        ax.set_title(tit, fontweight="bold", fontsize=16)
+        ax.grid(True, alpha=0.3)
+        ax.xaxis.set_major_locator(mdates.YearLocator(5))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        ax.tick_params(labelsize=14)
+        for crise in (pd.Timestamp("2008-09-01"), pd.Timestamp("2020-03-01")):
+            ax.axvline(crise, color="#B03A2E", ls="--", lw=1.0, alpha=0.7)
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUTPUT_DIR, "82_figura1_series.png"), bbox_inches="tight", dpi=200, facecolor="white")
+    plt.close()
+    print("  gravado: 82_figura1_series.png")
+
+
+with _mpl20.rc_context():
+    _mpl20.rcdefaults()
+    _fig1()
+print("  PARTE XXI CONCLUÍDA — arquivos 79, 80, 81 e Figura 1 (82) gravados em output/")
